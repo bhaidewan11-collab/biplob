@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>ChatGPT + Biplob AI</title>
+<meta name="description" content="ChatGPT ও Biplob AI-এর পাশাপাশি ব্যবহারযোগ্য ব্যক্তিগত সহকারী ওয়েব অ্যাপ।">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Biplob AI">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d111b;color:#f3f5fa;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#151b29;border-bottom:1px solid #293247}
+.brand{font-weight:750;font-size:18px}.brand span{color:#8ba8ff}.tag{font-size:11px;color:#a8b5ca;background:#263044;padding:7px 10px;border-radius:20px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px;height:calc(100dvh - 65px)}
+.panel{min-width:0;background:#141b28;border:1px solid #303b51;border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
+.panel.bip{border-color:#356276;background:#13202b}
+.phead{padding:15px 16px;border-bottom:1px solid #2a3448;display:flex;align-items:center;gap:10px}
+.avatar{width:37px;height:37px;border-radius:12px;background:#34466c;display:grid;place-items:center;font-size:20px}
+.bip .avatar{background:#285469}.phead h2{margin:0;font-size:16px}.phead small{color:#9ba9bd;font-size:11px}
+.chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.welcome{margin:auto;text-align:center;color:#c5cfdf;max-width:290px;line-height:1.55}.welcome .emoji{font-size:38px}.welcome h3{color:#f4f6fb;margin:8px 0}
+.bubble{padding:12px 14px;max-width:90%;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:16px}
+.bot{align-self:flex-start;background:#263247}.user{align-self:flex-end;background:#4566ae}
+.bip .bot{background:#213b49}.bip .user{background:#347a8f}
+.composer{display:flex;gap:7px;padding:12px;border-top:1px solid #2a3448;background:#111824}
+textarea{flex:1;min-width:0;resize:none;height:43px;max-height:90px;border:1px solid #3a465d;background:#202a3b;border-radius:13px;color:white;padding:11px;font:14px system-ui;outline:none}
+.send{width:43px;height:43px;border:0;border-radius:13px;background:#6384ef;color:white;font-size:19px;cursor:pointer}
+.bip .send{background:#3a8ba5}
+.switcher{display:none;gap:7px;padding:10px;background:#151b29}.switcher button{flex:1;border:1px solid #39465d;border-radius:12px;padding:10px;background:#232d40;color:#e5eaf5}.switcher button.active{background:#4869b8}.switcher button.active.b{background:#34788f}
+.footnote{text-align:center;color:#8492a8;font-size:10px;padding:5px 0 10px}
+@media(max-width:620px){.layout{display:block;padding:10px;height:calc(100dvh - 115px)}.panel{height:100%;display:none}.panel.active{display:flex}.switcher{display:flex}header{height:55px}.layout{height:calc(100dvh - 110px)}.brand{font-size:15px}.tag{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ <span>ChatGPT</span> + BIPLOB</div><div class="tag">Biplob AI Web App</div></header>
+<div class="switcher"><button id="tabg" class="active" onclick="showPanel('g')">ChatGPT</button><button id="tabb" class="b" onclick="showPanel('b')">Biplob</button></div>
+<div class="layout">
+<section class="panel active" id="panelg">
+<div class="phead"><div class="avatar">◎</div><div><h2>ChatGPT</h2><small>General AI • Demo mode</small></div></div>
+<div class="chat" id="chatg"><div class="welcome"><div class="emoji">💬</div><h3>ChatGPT</h3>এই প্যানেলটি ChatGPT-এর জন্য রাখা হয়েছে। বর্তমানে এটি ডেমো, লাইভ ChatGPT নয়।</div></div>
+<div class="composer"><textarea id="inputg" placeholder="ChatGPT-কে লিখুন..."></textarea><button class="send" onclick="send('g')">➤</button></div>
+<div class="footnote">ডেমো মোড · লাইভ ChatGPT API যুক্ত নয়</div>
+</section>
+<section class="panel bip" id="panelb">
+<div class="phead"><div class="avatar">🤖</div><div><h2>Biplob</h2><small>Personal Assistant • Demo mode</small></div></div>
+<div class="chat" id="chatb"><div class="welcome"><div class="emoji">✨</div><h3>আসসালামু আলাইকুম!</h3>আমি Biplob AI, আপনার ব্যক্তিগত Assistant। কী কাজ করব বলুন?</div></div>
+<div class="composer"><textarea id="inputb" placeholder="Biplob-কে নির্দেশ দিন..."></textarea><button class="send" onclick="send('b')">➤</button></div>
+<div class="footnote">ডেমো মোড · লাইভ AI সংযোগ যুক্ত নয়</div>
+</section>
+</div>
+<script>
+function showPanel(which){document.getElementById('panelg').classList.toggle('active',which==='g');document.getElementById('panelb').classList.toggle('active',which==='b');document.getElementById('tabg').classList.toggle('active',which==='g');document.getElementById('tabb').classList.toggle('active',which==='b')}
+function add(id,text,who){let d=document.createElement('div');d.className='bubble '+who;d.textContent=text;let c=document.getElementById(id);c.appendChild(d);c.scrollTop=c.scrollHeight}
+function send(which){let inp=document.getElementById('input'+which),t=inp.value.trim();if(!t)return;let id='chat'+which;document.querySelector('#'+id+' .welcome')?.remove();add(id,t,'user');inp.value='';
+setTimeout(()=>{let answer=which==='b'?'আমি Biplob Assistant-এর ডেমো। আপনার নির্দেশটি পেয়েছি: “'+t+'”\\n\\nআসল AI সংযোগ যুক্ত হলে আরও বুদ্ধিমানভাবে কাজ করতে পারব।':'এটি ChatGPT প্যানেলের ডেমো উত্তর। আপনার প্রশ্ন: “'+t+'”\\n\\nএই প্রোটোটাইপে লাইভ ChatGPT সংযোগ নেই।';add(id,answer,'bot')},400)}
+['g','b'].forEach(w=>document.getElementById('input'+w).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(w)}}));
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));
+}
+</script>
+</body></html>
